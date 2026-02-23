@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Pricing - Stripe POC{% endblock %}
+{% block heading %}Choose Your Plan{% endblock %}
+{% block content %}
+<div class="card-grid">
+    <div class="card">
+        <h2>Basic Plan</h2>
+        <p class="price">$10<small>/mo</small></p>
+        <ul>
+            <li>Feature A</li>
+            <li>Feature B</li>
+        </ul>
+        <form action="/api/checkout/create-session" method="post">
+            <input type="hidden" name="price_id" value="{{ basic_price_id }}">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Pro Plan</h2>
+        <p class="price">$25<small>/mo</small></p>
+        <ul>
+            <li>Everything in Basic</li>
+            <li>Feature C</li>
+            <li>Priority Support</li>
+        </ul>
+        <form action="/api/checkout/create-session" method="post">
+            <input type="hidden" name="price_id" value="{{ pro_price_id }}">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+    {% if credits_price_id %}
+    <div class="card">
+        <h2>Credits Plan</h2>
+        <p class="price">Pay per use</p>
+        <ul>
+            <li>100 credits per billing cycle</li>
+            <li>Billed monthly via Stripe Meters</li>
+            <li>Credits reset each period</li>
+        </ul>
+        <form action="/api/checkout/create-session" method="post">
+            <input type="hidden" name="price_id" value="{{ credits_price_id }}">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+<p>Use test card: <code>4242 4242 4242 4242</code> with any future expiry and CVC.</p>
+{% endblock %}

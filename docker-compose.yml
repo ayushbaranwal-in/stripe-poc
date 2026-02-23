@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: stripedb
+      POSTGRES_USER: stripe
+      POSTGRES_PASSWORD: stripe
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stripe -d stripedb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://stripe:stripe@db:5432/stripedb
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"

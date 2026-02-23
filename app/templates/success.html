@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Success - Stripe POC{% endblock %}
+{% block heading %}Subscription Created!{% endblock %}
+{% block content %}
+<p>Your subscription is now active. Thank you!</p>
+{% if session_id %}
+<p><small>Session: <code>{{ session_id }}</code></small></p>
+{% endif %}
+<p><a href="/manage">Manage your subscription &rarr;</a></p>
+{% endblock %}

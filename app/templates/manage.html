@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Manage - Stripe POC{% endblock %}
+{% block heading %}Your Subscriptions{% endblock %}
+{% block content %}
+{% if subscriptions %}
+<table>
+    <thead>
+        <tr>
+            <th>Subscription ID</th>
+            <th>Status</th>
+            <th>Price ID</th>
+            <th>Credits</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sub in subscriptions %}
+        <tr>
+            <td><code>{{ sub.subscription_id[:20] }}...</code></td>
+            <td>{{ sub.status }}</td>
+            <td><code>{{ sub.price_id[:20] if sub.price_id else "—" }}</code></td>
+            <td>
+                {% set balance = credit_balances.get(sub.customer_id) %}
+                {% if balance is not none %}
+                    {{ balance }} remaining
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>
+                <form action="/api/portal/create-session" method="post" style="display:inline">
+                    <input type="hidden" name="customer_id" value="{{ sub.customer_id }}">
+                    <button type="submit">Manage</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No active subscriptions found. <a href="/">Subscribe now</a>.</p>
+{% endif %}
+{% endblock %}
